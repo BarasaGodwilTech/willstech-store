@@ -1,0 +1,655 @@
+/* ============================================================
+   css/pages/home.css — Homepage-Specific Styles
+   Will's Tech Store
+   ============================================================ */
+
+/* ============================================================
+   Hero Section
+   ============================================================ */
+.hero-section {
+  position: relative;
+  min-height: 500px;
+  background: linear-gradient(
+    135deg,
+    #0d1b35 0%,
+    #0f172a 40%,
+    #1a1030 100%
+  );
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+/* Ambient glow background */
+.hero-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 70% at 70% 50%, rgba(79, 140, 255, 0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 50% at 20% 80%, rgba(251, 191, 36, 0.06) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Subtle grid texture */
+.hero-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3xl);
+  align-items: center;
+  padding-top: var(--space-3xl);
+  padding-bottom: var(--space-3xl);
+}
+
+/* Hero Text */
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  animation: fadeInUp 0.7s ease 0.1s both;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.hero-text h1 {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+
+.hero-text h1 .highlight {
+  color: var(--accent);
+  position: relative;
+}
+
+.hero-text p {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  max-width: 440px;
+  line-height: 1.7;
+}
+
+.hero-actions {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.hero-actions .btn {
+  padding: 14px 32px;
+  font-size: 0.95rem;
+}
+
+.hero-stats {
+  display: flex;
+  gap: var(--space-xl);
+  flex-wrap: wrap;
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--border-light);
+  margin-top: var(--space-xs);
+}
+
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hero-stat-num {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+}
+
+.hero-stat-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Hero Images */
+.hero-images {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: var(--space-md);
+  animation: fadeInUp 0.7s ease 0.25s both;
+}
+
+.hero-img-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  position: relative;
+  aspect-ratio: 1 / 1;
+}
+
+.hero-img-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-lg);
+}
+
+.hero-img-card:hover img {
+  transform: scale(1.05);
+}
+
+/* First image bigger */
+.hero-img-card:first-child {
+  grid-row: span 2;
+  aspect-ratio: auto;
+}
+
+/* Floating badge on hero */
+.hero-badge-float {
+  position: absolute;
+  bottom: var(--space-md);
+  left: var(--space-md);
+  background: rgba(15, 23, 42, 0.9);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.hero-badge-float .badge-accent {
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .hero-content {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  .hero-images {
+    order: -1;
+    max-height: 300px;
+    grid-template-rows: 1fr;
+  }
+
+  .hero-img-card:first-child {
+    grid-row: span 1;
+  }
+
+  .hero-img-card:nth-child(3),
+  .hero-img-card:nth-child(4) {
+    display: none;
+  }
+}
+
+@media (max-width: 540px) {
+  .hero-section {
+    min-height: 360px;
+  }
+
+  .hero-images {
+    display: none;
+  }
+
+  .hero-text h1 {
+    font-size: 1.8rem;
+  }
+
+  .hero-text p {
+    font-size: 0.92rem;
+  }
+
+  .hero-stats {
+    gap: var(--space-lg);
+    padding-top: var(--space-md);
+  }
+
+  .hero-stat-num {
+    font-size: 1.15rem;
+  }
+
+  .hero-actions .btn {
+    padding: 12px 24px;
+    font-size: 0.88rem;
+  }
+}
+
+/* ============================================================
+   Trust Bar
+   ============================================================ */
+.trust-bar {
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  padding: var(--space-md) 0;
+}
+
+.trust-badges {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xl);
+  flex-wrap: wrap;
+  padding: var(--space-sm) 0;
+}
+
+.trust-badge {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.trust-badge .trust-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background: rgba(251, 191, 36, 0.1);
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}
+
+.trust-badge .trust-icon svg {
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
+}
+
+.trust-divider {
+  width: 1px;
+  height: 24px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .trust-badges {
+    gap: var(--space-md);
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .trust-divider {
+    display: none;
+  }
+
+  .trust-badge {
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .trust-bar {
+    padding: var(--space-sm) 0;
+  }
+
+  .trust-badge {
+    font-size: 0.72rem;
+  }
+
+  .trust-badge .trust-icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .trust-badge .trust-icon svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* ============================================================
+   Featured Products Section
+   ============================================================ */
+.featured-section {
+  padding: var(--space-4xl) 0;
+  background: var(--bg-body);
+}
+
+@media (max-width: 768px) {
+  .featured-section {
+    padding: var(--space-2xl) 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .featured-section {
+    padding: var(--space-xl) 0;
+  }
+
+  .featured-section .section-header {
+    margin-bottom: var(--space-lg);
+  }
+
+  .featured-section .section-header .section-title {
+    font-size: 1.25rem;
+  }
+}
+
+/* ============================================================
+   Promo Banner
+   ============================================================ */
+.promo-banner {
+  position: relative;
+  margin: var(--space-sm) 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0d1b35 0%, #1a1530 100%);
+}
+
+.promo-inner {
+  display: flex;
+  align-items: stretch;
+  min-height: 340px;
+}
+
+.promo-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-md);
+  padding: var(--space-4xl) var(--space-3xl);
+  max-width: 55%;
+}
+
+.promo-content .eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.promo-content h2 {
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.promo-content p {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  max-width: 380px;
+}
+
+.promo-content .btn {
+  align-self: flex-start;
+  padding: 13px 28px;
+}
+
+/* Promo imagery right side */
+.promo-visual {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 55%;
+  overflow: hidden;
+}
+
+.promo-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.55;
+  transition: opacity var(--transition-lg), transform var(--transition-lg);
+}
+
+.promo-banner:hover .promo-visual img {
+  opacity: 0.7;
+  transform: scale(1.03);
+}
+
+/* gradient overlay on image */
+.promo-visual::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #0d1b35 0%, #0d1b35 15%, transparent 70%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .promo-inner {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .promo-content {
+    max-width: 100%;
+    padding: var(--space-2xl) var(--space-lg);
+    position: relative;
+    z-index: 2;
+  }
+
+  .promo-content h2 {
+    font-size: 1.5rem;
+  }
+
+  .promo-visual {
+    position: relative;
+    width: 100%;
+    height: 200px;
+  }
+
+  .promo-visual::before {
+    background: linear-gradient(180deg, #0d1b35 0%, transparent 40%);
+  }
+}
+
+@media (max-width: 480px) {
+  .promo-content {
+    padding: var(--space-xl) var(--space-md);
+  }
+
+  .promo-content h2 {
+    font-size: 1.3rem;
+  }
+
+  .promo-content p {
+    font-size: 0.88rem;
+  }
+
+  .promo-visual {
+    height: 160px;
+  }
+}
+
+/* ============================================================
+   Category Cards
+   ============================================================ */
+.category-section {
+  padding: var(--space-sm) 0 var(--space-4xl);
+  background: var(--bg-body);
+}
+
+.category-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+}
+
+.category-card {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--space-xl);
+  cursor: pointer;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  transition: border-color var(--transition-md), transform var(--transition-md);
+}
+
+.category-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10, 18, 33, 0.85) 0%, rgba(10, 18, 33, 0.2) 60%, transparent 100%);
+  z-index: 1;
+  transition: opacity var(--transition-md);
+}
+
+.category-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+
+.category-card:hover::before {
+  opacity: 0.85;
+}
+
+.category-card-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.category-card-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-lg);
+}
+
+.category-card:hover .category-card-bg img {
+  transform: scale(1.07);
+}
+
+.category-card-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.category-card-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.category-card h3 {
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.category-card .btn {
+  align-self: flex-start;
+}
+
+/* Fallback backgrounds if no image */
+.category-new {
+  background: linear-gradient(135deg, #0d2244 0%, #1e3a6b 100%);
+}
+
+.category-best {
+  background: linear-gradient(135deg, #1a0d2e 0%, #2d1650 100%);
+}
+
+@media (max-width: 640px) {
+  .category-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .category-card {
+    min-height: 200px;
+  }
+}
+
+/* Keep 2 columns on small mobile for category cards */
+@media (max-width: 420px) {
+  .category-cards {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-sm);
+  }
+
+  .category-card {
+    min-height: 160px;
+    padding: var(--space-md);
+    border-radius: var(--radius-lg);
+  }
+
+  .category-card h3 {
+    font-size: 1rem;
+  }
+
+  .category-card-label {
+    font-size: 0.65rem;
+  }
+
+  .category-card .btn {
+    padding: 6px 12px;
+    font-size: 0.75rem;
+  }
+}
+
+/* ============================================================
+   Recently Viewed / More Products
+   ============================================================ */
+.more-products-section {
+  padding: var(--space-3xl) 0;
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+}

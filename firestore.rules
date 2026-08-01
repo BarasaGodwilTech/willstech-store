@@ -1,0 +1,64 @@
+// Firestore Security Rules for Will's Tech Store
+// Deploy via: Firebase Console → Firestore Database → Rules
+// Or via CLI: firebase deploy --only firestore:rules
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Users Collection ──────────────────────────────────
+    match /users/{userId} {
+      // Only authenticated users can read/write their own data
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow write: if request.auth != null && request.auth.uid == userId;
+
+      // ── Addresses Subcollection ───────────────────────
+      match /addresses/{addressId} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow create: if request.auth != null && request.auth.uid == userId
+                      && request.resource.data.keys().hasAll(['name', 'street', 'city', 'country', 'phone', 'type']);
+        allow update: if request.auth != null && request.auth.uid == userId;
+        allow delete: if request.auth != null && request.auth.uid == userId;
+      }
+
+      // ── Orders Subcollection ──────────────────────────
+      match /orders/{orderId} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow create: if request.auth != null && request.auth.uid == userId
+                      && request.resource.data.keys().hasAll(['items', 'total', 'status']);
+        allow update: if request.auth != null && request.auth.uid == userId;
+        allow delete: if false; // Orders should never be deleted (audit trail)
+      }
+
+      // ── Payment Methods Subcollection ─────────────────
+      match /paymentMethods/{methodId} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow create: if request.auth != null && request.auth.uid == userId
+                      && request.resource.data.keys().hasAll(['type']);
+        allow update: if request.auth != null && request.auth.uid == userId;
+        allow delete: if request.auth != null && request.auth.uid == userId;
+      }
+
+      // ── Activity Subcollection ────────────────────────
+      match /activity/{docId} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow write: if request.auth != null && request.auth.uid == userId;
+      }
+
+      // ── Wishlist is stored on the user document as an array ──
+      // (No subcollection needed — uses arrayUnion/arrayRemove)
+    }
+
+    // ── Products Collection (read-only for clients) ──────
+    match /products/{productId} {
+      allow read: if true; // Public read
+      allow write: if false; // Only admin/functions can write
+    }
+
+    // ── Deny everything else ─────────────────────────────
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

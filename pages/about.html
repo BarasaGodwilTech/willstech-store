@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Will's Tech Store</title>
+  <meta name="description" content="Learn about Will's Tech Store — Uganda's trusted source for authentic tech products.">
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages/home.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <style>
+    .about-section {
+      padding: var(--space-2xl) 0 var(--space-4xl);
+    }
+
+    .breadcrumb {
+      padding: var(--space-md) 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .breadcrumb a { color: var(--text-secondary); transition: color var(--transition); }
+    .breadcrumb a:hover { color: var(--accent); }
+    .breadcrumb span { margin: 0 6px; opacity: 0.5; }
+
+    .about-hero {
+      text-align: center;
+      padding: var(--space-3xl) 0;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .about-hero h1 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-bottom: var(--space-md);
+    }
+
+    .about-hero h1 .highlight {
+      color: var(--accent);
+    }
+
+    .about-hero p {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+      margin-top: var(--space-xl);
+    }
+
+    .about-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+      transition: border-color var(--transition-md), transform var(--transition-md);
+    }
+
+    .about-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .about-card-icon {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(251, 191, 36, 0.1);
+      border-radius: var(--radius);
+      margin-bottom: var(--space-md);
+      color: var(--accent);
+    }
+
+    .about-card-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .about-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: var(--space-sm);
+    }
+
+    .about-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-3xl);
+      text-align: center;
+    }
+
+    .about-stat {
+      padding: var(--space-lg);
+    }
+
+    .about-stat-num {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--accent);
+      letter-spacing: -0.03em;
+    }
+
+    .about-stat-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: var(--space-xs);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .about-mission {
+      margin-top: var(--space-3xl);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-3xl);
+      text-align: center;
+    }
+
+    .about-mission h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: var(--space-md);
+    }
+
+    .about-mission p {
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 768px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-card {
+        padding: var(--space-lg);
+      }
+
+      .about-hero h1 {
+        font-size: 1.5rem;
+      }
+
+      .about-hero p {
+        font-size: 0.92rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .about-section {
+        padding: var(--space-lg) 0 var(--space-2xl);
+      }
+
+      .about-hero {
+        padding: var(--space-lg) 0;
+      }
+
+      .about-hero h1 {
+        font-size: 1.3rem;
+      }
+
+      .about-card {
+        padding: var(--space-md);
+      }
+
+      .about-card-icon {
+        width: 40px;
+        height: 40px;
+        margin-bottom: var(--space-sm);
+      }
+
+      .about-card-icon svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .about-card h3 {
+        font-size: 0.95rem;
+      }
+
+      .about-card p {
+        font-size: 0.85rem;
+      }
+
+      .about-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-md);
+      }
+
+      .about-stat {
+        padding: var(--space-md);
+      }
+
+      .about-stat-num {
+        font-size: 1.5rem;
+      }
+
+      .about-stat-label {
+        font-size: 0.72rem;
+      }
+
+      .about-mission {
+        padding: var(--space-xl);
+      }
+
+      .about-mission h2 {
+        font-size: 1.25rem;
+      }
+
+      .about-mission p {
+        font-size: 0.9rem;
+      }
+
+      .breadcrumb {
+        font-size: 0.75rem;
+        padding: var(--space-sm) 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header" id="main-header">
+    <div class="container header-content">
+      <a class="logo" href="/" aria-label="Will's Tech Store — Home">
+        <img src="../IMAGES/logo2.png" alt="Will's Tech Store" class="logo-img" onerror="this.style.display='none'">
+        <span class="logo-text">Will's <span>Tech</span></span>
+      </a>
+
+      <nav class="nav-menu" role="navigation">
+        <a href="shop.html">Shop</a>
+        <a href="shop.html?filter=new">New Arrivals</a>
+        <a href="shop.html?filter=bestseller">Best Sellers</a>
+        <a href="about.html" class="active">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="header-icons">
+        <button class="search-btn" id="search-btn" aria-label="Search products">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <div class="account-menu" id="account-menu">
+        <a href="account.html" class="account-btn" id="account-btn" aria-label="My account" aria-haspopup="menu" aria-expanded="false" aria-controls="account-menu-panel">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" id="account-icon">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <img src="" alt="" class="account-avatar" id="account-avatar" style="display:none;">
+        </a>
+        <div class="account-menu-panel" id="account-menu-panel" role="menu" aria-label="Account menu" hidden></div>
+        </div>
+        <a href="cart.html" class="cart-btn" aria-label="Shopping cart">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="cart-badge" id="cart-badge">0</span>
+        </a>
+      </div>
+
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="hamburger-icon"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="close-icon" style="display:none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-hidden="true">
+    <a href="shop.html">Shop</a>
+    <a href="shop.html?filter=new">New Arrivals</a>
+    <a href="shop.html?filter=bestseller">Best Sellers</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <!-- SEARCH SECTION -->
+  <section class="search-section" id="search-section">
+    <div class="container">
+      <div class="search-container">
+        <div class="search-input-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="search-icon" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" class="search-input" id="search-input" autocomplete="off" aria-label="Search products">
+          <button class="search-clear-btn" id="search-clear-btn" aria-label="Clear search" style="display:none;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="search-results" id="search-results" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <main id="main-content">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="/">Home</a><span>/</span>About Us
+      </div>
+    </div>
+
+    <section class="about-section">
+      <div class="container">
+
+        <div class="about-hero">
+          <h1>Elevate Your Lifestyle With <span class="highlight">Authentic Tech</span></h1>
+          <p>Will's Tech Store is Uganda's trusted destination for 100% authentic smartphones, laptops, accessories, and gadgets. Based in Kampala and Mbale, we bring premium tech products directly to you with free delivery and unmatched customer service.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card">
+            <div class="about-card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            </div>
+            <h3>100% Authentic Products</h3>
+            <p>Every product we sell is sourced directly from authorized distributors. We guarantee authenticity on every smartphone, laptop, and accessory in our store.</p>
+          </div>
+
+          <div class="about-card">
+            <div class="about-card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 4v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </div>
+            <h3>Free Delivery</h3>
+            <p>Enjoy free delivery across Kampala and Mbale. We bring your tech right to your doorstep — no hidden fees, no surprises.</p>
+          </div>
+
+          <div class="about-card">
+            <div class="about-card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.27a16 16 0 0 0 6.29 6.29l1.06-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <h3>WhatsApp Support</h3>
+            <p>Get instant help through our WhatsApp support. Our team is available Mon–Sat 8AM–8PM and Sundays 10AM–6PM to answer your questions.</p>
+          </div>
+
+          <div class="about-card">
+            <div class="about-card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <h3>Best Prices in Uganda</h3>
+            <p>We work directly with manufacturers and distributors to offer you the most competitive prices on premium tech products in Uganda.</p>
+          </div>
+        </div>
+
+        <div class="about-stats">
+          <div class="about-stat">
+            <div class="about-stat-num">2K+</div>
+            <div class="about-stat-label">Happy Customers</div>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-num">500+</div>
+            <div class="about-stat-label">Products</div>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-num">24/7</div>
+            <div class="about-stat-label">Support</div>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-num">99%</div>
+            <div class="about-stat-label">Satisfaction</div>
+          </div>
+        </div>
+
+        <div class="about-mission">
+          <h2>Our Mission</h2>
+          <p>To make premium, authentic technology accessible to everyone in Uganda. We believe that quality tech shouldn't be a luxury — it should be available to all, with transparent pricing, reliable delivery, and exceptional after-sales support.</p>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" role="contentinfo">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <a class="logo" href="/"><span class="logo-text">Will's <span>Tech</span></span></a>
+        <p class="footer-brand-desc">Uganda's trusted source for 100% authentic smartphones, laptops &amp; gadgets. Serving Kampala &amp; Mbale.</p>
+        <div class="footer-contact">
+          <a href="https://wa.me/256751924844" target="_blank" rel="noopener">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.27a16 16 0 0 0 6.29 6.29l1.06-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +256 751 924 844
+          </a>
+          <a href="mailto:willstechstoreug@gmail.com">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            willstechstoreug@gmail.com
+          </a>
+        </div>
+        <div class="payment-methods">
+          <span class="payment-badge">MTN</span>
+          <span class="payment-badge">Airtel</span>
+          <span class="payment-badge">Cash</span>
+          <span class="payment-badge">Bank</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="shop.html">Shop All</a></li>
+          <li><a href="shop.html?filter=new">New Arrivals</a></li>
+          <li><a href="shop.html?filter=bestseller">Best Sellers</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Service</h4>
+        <ul>
+          <li><a href="contact.html">Shipping Info</a></li>
+          <li><a href="contact.html">Return Policy</a></li>
+          <li><a href="contact.html">FAQ</a></li>
+          <li><a href="contact.html">Support Center</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <div class="social-links">
+          <a href="https://instagram.com/willstechstoreug" target="_blank" rel="noopener" class="social-link instagram" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="https://twitter.com/willstech_storeug" target="_blank" rel="noopener" class="social-link twitter" aria-label="Twitter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+          <a href="https://wa.me/256751924844" target="_blank" rel="noopener" class="social-link whatsapp" aria-label="WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="footer-bottom">
+      <div class="container footer-bottom-content">
+        <p>&copy; 2026 Will's Tech Store. All Rights Reserved.</p>
+        <div class="footer-legal-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+
+  <script src="../js/utils.js"></script>
+  <script src="../js/cart.js"></script>
+  
+  <!-- Firebase & Authentication -->
+  <script type="module" src="../js/auth-init.js"></script>
+  <script src="../js/products.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

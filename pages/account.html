@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account | Will's Tech Store</title>
+  <meta name="description" content="Manage your Will's Tech Store account, view orders, and update your profile.">
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages/auth.css">
+  <link rel="stylesheet" href="../css/footer.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header" id="main-header">
+    <div class="container header-content">
+      <a class="logo" href="/" aria-label="Will's Tech Store — Home">
+        <img src="../IMAGES/logo2.png" alt="Will's Tech Store" class="logo-img" onerror="this.style.display='none'">
+        <span class="logo-text">Will's <span>Tech</span></span>
+      </a>
+
+      <nav class="nav-menu" role="navigation" aria-label="Main navigation">
+        <a href="shop.html">Shop</a>
+        <a href="shop.html?filter=new">New Arrivals</a>
+        <a href="shop.html?filter=bestseller">Best Sellers</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="header-icons" role="toolbar" aria-label="Site actions">
+        <button class="search-btn" id="search-btn" aria-label="Search products">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <a href="account.html" class="account-btn active" id="account-btn" aria-label="My account">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" id="account-icon">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <img src="" alt="" class="account-avatar" id="account-avatar" style="display:none;">
+        </a>
+        <a href="cart.html" class="cart-btn" aria-label="Shopping cart">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-badge" id="cart-badge" aria-label="0 items in cart">0</span>
+        </a>
+      </div>
+
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" id="hamburger-icon">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" id="close-icon" style="display:none">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" aria-hidden="true">
+    <a href="shop.html">Shop</a>
+    <a href="shop.html?filter=new">New Arrivals</a>
+    <a href="shop.html?filter=bestseller">Best Sellers</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <!-- ACCOUNT DASHBOARD -->
+  <main id="main-content">
+    <section class="account-page">
+      <div class="container">
+        <!-- Page Header -->
+        <div class="account-header">
+          <h1 class="account-page-title">My Account</h1>
+          <p class="account-page-subtitle">Manage your profile, orders, and preferences</p>
+        </div>
+
+        <div class="account-layout">
+          <!-- Sidebar -->
+          <aside class="account-sidebar">
+            <div class="account-user-card">
+              <div id="account-avatar-container">
+                <div class="account-avatar-placeholder" id="account-avatar-placeholder"></div>
+                <img id="account-avatar-img" src="" alt="Profile photo" class="account-avatar-large" style="display:none;">
+              </div>
+              <div class="account-user-details">
+                <div class="account-user-name" id="sidebar-user-name"></div>
+                <div class="account-user-email" id="sidebar-user-email"></div>
+              </div>
+            </div>
+
+            <nav class="account-nav">
+              <button class="account-nav-item active" data-tab="profile">
+                <span class="nav-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                </span>
+                <span class="nav-text">Profile</span>
+              </button>
+              <button class="account-nav-item" data-tab="orders">
+                <span class="nav-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <path d="M16 10a4 4 0 0 1-8 0"></path>
+                  </svg>
+                </span>
+                <span class="nav-text">Orders</span>
+              </button>
+              <button class="account-nav-item" data-tab="wishlist">
+                <span class="nav-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                  </svg>
+                </span>
+                <span class="nav-text">Wishlist</span>
+              </button>
+              <button class="account-nav-item" data-tab="addresses">
+                <span class="nav-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </span>
+                <span class="nav-text">Addresses</span>
+              </button>
+              <button class="account-nav-item" data-tab="payment">
+                <span class="nav-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                    <line x1="1" y1="10" x2="23" y2="10"></line>
+                  </svg>
+                </span>
+                <span class="nav-text">Payment</span>
+              </button>
+              <button class="account-nav-item" data-tab="notifications">
+                <span class="nav-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                  </svg>
+                </span>
+                <span class="nav-text">Notifications</span>
+              </button>
+              <button class="account-nav-item" data-tab="security">
+                <span class="nav-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                </span>
+                <span class="nav-text">Security</span>
+              </button>
+              
+              <div class="account-nav-divider"></div>
+              
+              <button class="account-nav-item account-logout-btn" id="logout-btn">
+                <span class="nav-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                  </svg>
+                </span>
+                <span class="nav-text">Sign Out</span>
+              </button>
+            </nav>
+          </aside>
+
+          <!-- Main Content -->
+          <div class="account-main">
+            <!-- Profile Tab -->
+            <div id="profile-panel" class="account-panel active">
+              <div class="account-panel-header">
+                <h2 class="panel-title">Profile Settings</h2>
+                <p class="panel-subtitle">Update your personal information and profile photo</p>
+              </div>
+
+              <div id="account-overview-stats" class="stats-container"></div>
+
+              <div class="account-panel-body">
+                <div id="profile-error" class="auth-error" role="alert" aria-live="polite"></div>
+                <div id="profile-success" class="auth-success" role="alert" aria-live="polite"></div>
+
+                <form id="profile-form" class="profile-form">
+                  <div class="profile-photo-section">
+                    <div class="photo-preview-wrapper">
+                      <img id="profile-photo-preview" src="" alt="Profile photo" class="photo-preview" onerror="this.style.display='none'">
+                    </div>
+                    <div class="photo-upload-section">
+                      <label for="profile-photo-input" class="upload-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                          <polyline points="17 8 12 3 7 8"></polyline>
+                          <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        Upload Photo
+                        <input type="file" id="profile-photo-input" accept="image/*" style="display:none;">
+                      </label>
+                      <span class="upload-hint">JPG, PNG or GIF. Max 5MB.</span>
+                    </div>
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="profile-name" class="form-label">Full Name</label>
+                      <input type="text" id="profile-name" class="form-input" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Email Address</label>
+                      <div id="profile-email" class="form-input form-input-readonly"></div>
+                      <small class="form-hint">Email cannot be changed</small>
+                    </div>
+                  </div>
+
+                  <div class="form-actions">
+                    <button type="button" id="profile-save-btn" class="btn btn-primary">Save Changes</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- Orders Tab -->
+            <div id="orders-panel" class="account-panel">
+              <div class="account-panel-header">
+                <h2 class="panel-title">My Orders</h2>
+                <p class="panel-subtitle">View your order history and track deliveries</p>
+              </div>
+              <div class="account-panel-body">
+                <div id="orders-list"></div>
+              </div>
+            </div>
+
+            <!-- Wishlist Tab -->
+            <div id="wishlist-panel" class="account-panel">
+              <div class="account-panel-header">
+                <h2 class="panel-title">My Wishlist</h2>
+                <p class="panel-subtitle">Products you've saved for later</p>
+              </div>
+              <div class="account-panel-body">
+                <div id="wishlist-grid" class="products-grid"></div>
+              </div>
+            </div>
+
+            <!-- Addresses Tab -->
+            <div id="addresses-panel" class="account-panel">
+              <div class="account-panel-header">
+                <div class="header-content">
+                  <h2 class="panel-title">Address Book</h2>
+                  <p class="panel-subtitle">Manage your shipping and billing addresses</p>
+                </div>
+                <button class="btn btn-primary" id="add-address-btn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                  </svg>
+                  Add Address
+                </button>
+              </div>
+              <div class="account-panel-body">
+                <div id="addresses-list"></div>
+              </div>
+            </div>
+
+            <!-- Payment Methods Tab -->
+            <div id="payment-panel" class="account-panel">
+              <div class="account-panel-header">
+                <div class="header-content">
+                  <h2 class="panel-title">Payment Methods</h2>
+                  <p class="panel-subtitle">Manage your saved payment methods</p>
+                </div>
+                <button class="btn btn-primary" id="add-payment-btn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                  </svg>
+                  Add Method
+                </button>
+              </div>
+              <div class="account-panel-body">
+                <div id="payment-methods-list"></div>
+              </div>
+            </div>
+
+            <!-- Notifications Tab -->
+            <div id="notifications-panel" class="account-panel">
+              <div class="account-panel-header">
+                <h2 class="panel-title">Notification Preferences</h2>
+                <p class="panel-subtitle">Control which emails and notifications you receive</p>
+              </div>
+              <div class="account-panel-body">
+                <div id="notification-preferences-container" class="preferences-section"></div>
+                <div class="preferences-divider"></div>
+                <h3 class="preferences-subtitle">Privacy Settings</h3>
+                <div id="privacy-settings-container" class="preferences-section"></div>
+              </div>
+            </div>
+
+            <!-- Security Tab -->
+            <div id="security-panel" class="account-panel">
+              <div class="account-panel-header">
+                <h2 class="panel-title">Security Settings</h2>
+                <p class="panel-subtitle">Manage your password and account security</p>
+              </div>
+              <div class="account-panel-body">
+                <div id="security-error" class="auth-error" role="alert" aria-live="polite"></div>
+                <div id="security-success" class="auth-success" role="alert" aria-live="polite"></div>
+
+                <form id="security-form" class="security-form">
+                  <div class="form-group">
+                    <label for="current-password" class="form-label">Current Password</label>
+                    <input type="password" id="current-password" class="form-input" required placeholder="Enter current password">
+                  </div>
+                  <div class="form-group">
+                    <label for="new-password" class="form-label">New Password</label>
+                    <input type="password" id="new-password" class="form-input" required placeholder="Enter new password">
+                  </div>
+                  <div class="form-group">
+                    <label for="confirm-new-password" class="form-label">Confirm New Password</label>
+                    <input type="password" id="confirm-new-password" class="form-input" required placeholder="Confirm new password">
+                  </div>
+
+                  <div class="form-actions">
+                    <button type="submit" id="update-password-btn" class="btn btn-primary">Update Password</button>
+                  </div>
+                </form>
+
+                <div class="danger-zone">
+                  <h3 class="danger-zone-title">Danger Zone</h3>
+                  <p class="danger-zone-desc">Once you delete your account, there is no going back. Please be certain.</p>
+                  <button id="delete-account-btn" class="btn btn-danger">Delete Account</button>
+                </div>
+
+                <div id="login-history-list" class="login-history-section"></div>
+
+                <div class="data-export-section">
+                  <h3 class="section-subtitle">Your Data</h3>
+                  <p class="section-desc">Download a copy of all your account data.</p>
+                  <button id="export-data-btn" class="btn btn-secondary">Download My Data</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" role="contentinfo">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <a class="logo" href="/" aria-label="Will's Tech Store Home">
+          <span class="logo-text">Will's <span>Tech</span></span>
+        </a>
+        <p class="footer-brand-desc">Uganda's trusted source for 100% authentic smartphones, laptops &amp; gadgets. Serving Kampala &amp; Mbale.</p>
+        <div class="footer-contact">
+          <a href="https://wa.me/256751924844" target="_blank" rel="noopener noreferrer">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.27a16 16 0 0 0 6.29 6.29l1.06-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            +256 751 924 844
+          </a>
+          <a href="mailto:willstechstoreug@gmail.com">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            willstechstoreug@gmail.com
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="shop.html">Shop All</a></li>
+          <li><a href="shop.html?filter=new">New Arrivals</a></li>
+          <li><a href="shop.html?filter=bestseller">Best Sellers</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Customer Service</h4>
+        <ul>
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">Return Policy</a></li>
+          <li><a href="#">Track My Order</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Support Center</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <div class="social-links">
+          <a href="https://instagram.com/willstech.store" target="_blank" rel="noopener noreferrer" class="social-link instagram" aria-label="Follow us on Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          </a>
+          <a href="https://twitter.com/willstech_storeug" target="_blank" rel="noopener noreferrer" class="social-link twitter" aria-label="Follow us on Twitter">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
+          </a>
+          <a href="https://tiktok.com/@willstechstore" target="_blank" rel="noopener noreferrer" class="social-link tiktok" aria-label="Follow us on TikTok">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>
+          </a>
+          <a href="https://wa.me/256751924844" target="_blank" rel="noopener noreferrer" class="social-link whatsapp" aria-label="Chat on WhatsApp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <hr class="footer-divider">
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-content">
+        <p>&copy; 2026 Will's Tech Store. All Rights Reserved.</p>
+        <div class="footer-legal-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/utils.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/products.js"></script>
+  
+  <!-- Firebase & Authentication -->
+  <script type="module" src="../js/auth-init.js"></script>
+  
+  <script type="module">
+    import AuthUI from '../js/auth/auth-ui.js';
+    import FirestoreService from '../js/account/firestore-service.js';
+    import GuestMode from '../js/account/guest-mode.js';
+    
+    document.addEventListener('DOMContentLoaded', async () => {
+      Cart.init();
+      try {
+        await Products.init();
+      } catch (e) {
+        console.warn('[Account] Products init error:', e);
+      }
+      AuthUI.initAccountPage();
+    });
+  </script>
+
+</body>
+</html>
